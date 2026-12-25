@@ -55,28 +55,32 @@
 
 .fd-pb{
   flex:none;
-  width:clamp(112px,30vw,144px);
+  width:clamp(106px,28vw,134px);
   text-align:center;
-  color:#80551b;
+  color:#d6b06d;
 }
-.fd-pb-emblem{display:grid;place-items:center}
-.fd-pb-emblem > *{grid-area:1 / 1}
+.fd-pb-emblem{position:relative}
 .fd-pb-emblem svg{display:block;width:100%;height:auto}
-.fd-pb-copy{display:grid;justify-items:center;line-height:1.2}
-.fd-pb-copy strong{font-size:clamp(23px,6.4vw,30px);font-weight:800}
+.fd-pb-copy{position:absolute;inset:0;line-height:1.14}
+.fd-pb-copy strong{
+  position:absolute;
+  inset:6% 0 auto;
+  font-size:clamp(24px,6.3vw,30px);
+  font-weight:900;
+  color:#dfbc77;
+}
 .fd-pb-copy > span{
-  font-size:clamp(11px,3vw,14px);
-  font-weight:650;
-  border-top:1px solid #c28b42;
-  padding-top:3px;
+  position:absolute;
+  inset:53% 0 auto;
+  font-size:clamp(10px,2.65vw,12px);
+  font-weight:750;
 }
 .fd-pb > b{
   display:inline-block;
-  background:#80551b;
+  background:#d9ad67;
   color:#fff;
-  font-size:clamp(11px,3vw,14px);
-  padding:3px 6px;
-  border-radius:3px;
+  font-size:clamp(10px,2.5vw,12px);
+  padding:2px 5px;
   white-space:nowrap;
 }
 .fd-pb > b span{font-family:XixiSmoothNumbers,system-ui,sans-serif;font-weight:800}
