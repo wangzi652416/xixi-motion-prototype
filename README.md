@@ -49,3 +49,5 @@ V6.5：课程页独立矢量导航、快捷入口和标签；恢复横向滑动�
 - v7.11: render interface labels, marketplace prices and countdown digits as text. Prefer locally installed Source Han Sans CN for Chinese UI text and use Roboto for workout metrics.
 
 - v7.12: render the live workout and default music labels with the interface font.
+
+- v7.13: align bottom navigation text near the lower edge of its touch targets and size the shell to the dynamic viewport.
