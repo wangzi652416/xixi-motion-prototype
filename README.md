@@ -43,3 +43,5 @@ V6.5：课程页独立矢量导航、快捷入口和标签；恢复横向滑动�
 - v7.8: use a real smooth, offline-cached Roboto Bold numeral subset (SIL OFL) instead of the low-resolution traced metric fonts. Applies to running, finish, records, distance and chart metrics.
 
 - v7.9: remove the top 「喜喜 · 交互演示（虚构数据）」 line from the prototype chrome; bump the shell cache version so installed copies refresh.
+
+- v7.10: use system text for the bottom navigation and anchor the app to the viewport edges with bottom safe-area padding.
