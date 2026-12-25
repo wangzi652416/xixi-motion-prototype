@@ -14,7 +14,7 @@
 .fd-hero{padding-left:clamp(14px,3.5vw,17px);padding-right:clamp(14px,3.5vw,17px)}
 .fd-hero h2{font-size:clamp(17px,4.3vw,20px);font-weight:650;color:#332f3a}
 .fd-hero h2 svg{width:clamp(18px,4.4vw,22px);height:clamp(21px,4.9vw,24px)}
-.fd-distance strong,.fd-metric-grid strong,.fd-chart-summary b,.fd-effects strong,.fd-ability strong,.fd-trend strong{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;font-weight:850}
+.fd-distance strong,.fd-metric-grid strong,.fd-chart-summary b,.fd-effects strong,.fd-ability strong,.fd-trend strong{font-family:inherit;font-variant-numeric:tabular-nums;font-weight:850}
 .fd-distance strong{font-weight:900;font-size:clamp(62px,15.35vw,74px);letter-spacing:-.055em}
 .fd-distance span{font-size:clamp(14px,3.8vw,18px);font-weight:650}
 .fd-pb{width:clamp(106px,28vw,134px)}.fd-pb svg{width:100%;height:auto;aspect-ratio:265/149}.fd-pb b{font-size:clamp(10px,2.5vw,12px)}
@@ -49,6 +49,6 @@
 .fd-fifth-trend-grid>div{display:flex;align-items:flex-start;flex-direction:column;gap:5px}
 .fd-fifth-trend-grid>div>span{padding:4px 9px;border-radius:20px;font-size:clamp(12px,2.9cqw,14px);line-height:1.2}
 .fd-fifth-trend-grid .up{color:#fff;background:#8b63ea}.fd-fifth-trend-grid .down{color:#fff;background:#18c58b}.fd-fifth-trend-grid .steady{color:#969696;background:#eee}
-.fd-fifth-trend-grid strong{font-family:XixiReferenceMetric,-apple-system,BlinkMacSystemFont,Arial,sans-serif;font-size:clamp(22px,5.7cqw,27px);letter-spacing:-1px;font-weight:850;color:#101010}
+.fd-fifth-trend-grid strong{font-family:XixiSmoothNumbers,-apple-system,BlinkMacSystemFont,Arial,sans-serif;font-size:clamp(22px,5.7cqw,27px);letter-spacing:-1px;font-weight:850;color:#101010}
 .fd-fifth-trend-grid strong small{font-family:inherit;font-size:12px;letter-spacing:0;font-weight:500}
 .fd-fifth .fd-bottom{padding-inline:clamp(32px,10.4cqw,50px)}
