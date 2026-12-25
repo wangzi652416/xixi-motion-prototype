@@ -443,5 +443,5 @@
   user-select:none;
   -webkit-touch-callout:none;
 }
-:where(#app, #app *){touch-action:manipulation}
+:where(#app, #app *){touch-action:pan-x pan-y}
 #app button:disabled{cursor:default;-webkit-text-fill-color:currentColor}

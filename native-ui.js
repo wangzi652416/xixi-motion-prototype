@@ -94,5 +94,15 @@ window.addEventListener('popstate',e=>{scrolls[page]=main.scrollTop;render(e.sta
 const valid=['profile','courses','schedule','sports','shop','records','detail-first','detail','run-map','run-data'];
 const app=document.querySelector('#app');
 app.addEventListener('contextmenu',event=>event.preventDefault());
+// Safari can dispatch its own pinch gesture events despite the viewport setting.
+const cancelPinch = event => {
+  if (event.cancelable && (!event.touches || event.touches.length > 1)) {
+    event.preventDefault();
+  }
+};
+for (const type of ['touchstart', 'touchmove', 'gesturestart', 'gesturechange']) {
+  document.addEventListener(type, cancelPinch, { passive: false });
+}
+
 document.addEventListener('copy',event=>event.preventDefault());
 const start=valid.includes(location.hash.slice(1))?location.hash.slice(1):'profile';if(start==='detail')S.select(4);history.replaceState({p:start},'','#'+start);render(start,true);
