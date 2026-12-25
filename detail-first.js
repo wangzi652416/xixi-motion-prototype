@@ -18,7 +18,7 @@ const DSVG={
  comment:'<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" fill="none" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.7-1.4A10 10 0 1 0 12 2Z"/></svg>',
  avatar:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><rect x="5" y="13" width="14" height="7" rx="3.5"/></svg>',
  k:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#524465"/><path d="M6 5v14M18 5l-8 8 8 6" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
- medal:`<svg viewBox="0 0 120 90" aria-hidden="true"><defs><linearGradient id="pbGold" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#f8d88c"/><stop offset="1" stop-color="#cc9e56"/></linearGradient></defs><g fill="#e0b96c">${[[-1,1],[1,1]].map(([sign])=>[0,1,2,3,4,5].map((k)=>{let x=60+sign*(24+Math.sin((k+.4)/6*Math.PI)*20),y=10+k*10,rot=sign*(25+k*12);return '<ellipse cx="'+x+'" cy="'+y+'" rx="4" ry="8" transform="rotate('+rot+' '+x+' '+y+')"/>'}).join('')).join('')}</g><text x="60" y="39" fill="#dbb26b" text-anchor="middle" font-size="29" font-family="Arial,sans-serif" font-weight="900">PB</text><path d="M36 45h48" stroke="#e2be7b" stroke-width="1"/><text x="60" y="57" text-anchor="middle" fill="#d8ad62" font-size="9.6" font-weight="600">最快配速</text><text x="60" y="69" text-anchor="middle" fill="#d8ad62" font-size="9.6" font-weight="600">新纪录</text></svg>`,
+ pbLaurels:`<svg viewBox="0 0 120 76" aria-hidden="true" focusable="false"><g fill="#c28b42">${[[-1,1],[1,1]].map(([sign])=>[0,1,2,3,4,5].map((k)=>{let x=60+sign*(24+Math.sin((k+.4)/6*Math.PI)*20),y=10+k*10,rot=sign*(25+k*12);return '<ellipse cx="'+x+'" cy="'+y+'" rx="4" ry="8" transform="rotate('+rot+' '+x+' '+y+')"/>'}).join('')).join('')}</g></svg>`,
  pb:`<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#e8c46d">${[0,1].map(i=>[0,1,2,3,4].map(k=>{let x=(i?1:-1)*(10+Math.sin((k+.5)/5*Math.PI)*7)+24,y=7+k*7;return '<ellipse cx="'+x+'" cy="'+y+'" rx="2.3" ry="4" transform="rotate('+((i?1:-1)*(15+k*12))+' '+x+' '+y+')"/>'}).join('')).join('')}</g><text x="24" y="30" font-size="17" font-family="Arial,sans-serif" font-weight="900" text-anchor="middle" fill="#dfb45c">PB</text></svg>`,
  badge:'<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="badgegold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7edac"/><stop offset=".4" stop-color="#b19744"/><stop offset="1" stop-color="#6a5834"/></linearGradient></defs><path d="m24 1 18 10 5 13-5 13-18 10L6 37 1 24l5-13Z" fill="url(#badgegold)" stroke="#676143" stroke-width="1.2"/><path d="m24 4 18 12-4 21-14 7L8 36 5 16Z" fill="#e9d363" stroke="#6a6147" stroke-width="1"/><path d="m24 7 14 25H10Z" fill="#a98bf2" stroke="#5a427f" stroke-width="1.4"/><path d="M16 24c2 1 3-2 5-2m5-5 3 2m-10 8 4 1" stroke="#52376d" fill="none" stroke-width="1.15"/><path d="m7 34 17 8 17-8v4l-17 8-17-8Z" fill="#f8d74f"/><text x="24" y="39" font-size="4.3" font-weight="900" text-anchor="middle" fill="#685224">Weekly</text></svg>',
  plus:'<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" fill="none" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>'
@@ -27,6 +27,17 @@ Object.assign(DSVG,window.detailTracedIcons||{});
 const firstIconsButton=(n,k,g='')=>`<button class="fd-icon-btn" ${g?'data-go="'+g+'"':'data-info="'+n+'"'} aria-label="${n}">${DSVG[k]}</button>`;
 window.firstDetailHeader=()=>`<div class="detail-top fd-top">${firstIconsButton('返回','back','BACK')}<div class="fd-sticky" id="sticky-name" style="opacity:0"><span class="fd-avatar">${DSVG.avatar}</span><b>${name}</b></div><button class="privacy" data-info="隐私">${DSVG.lock} 隐私</button>${firstIconsButton('编辑','edit')}${firstIconsButton('分享','share')}</div>`;
 const X=window.XixiScenario,fdR=()=>X.current(),fdNum=x=>String(x),fdFmt=r=>X.km(r);
+const fdPersonalBest=()=>`
+  <div class="fd-pb">
+    <div class="fd-pb-emblem">
+      ${DSVG.pbLaurels}
+      <div class="fd-pb-copy">
+        <strong>PB</strong>
+        <span>最快配速<br>新纪录</span>
+      </div>
+    </div>
+    <b>成绩 <span>${X.pace(Math.min(...series('pace',fdR())))}</span></b>
+  </div>`;
 const fdData=fifth=>{const r=fdR();return [['训练时长',X.duration(r.secs),'',true],['平均配速',X.pace(r.pace),'',false],['运动消耗',r.kcal,'千卡',false],['总时长',X.duration(r.total),'',true],['运动负荷',r.load,'',true],fifth?['爬升高度',r.elev,'米',false]:['平均心率',r.hr,'次/分',true],['平均步频',r.cad,'',false],['平均功率',r.power,'瓦',true],['平均步幅',r.stride.toFixed(2),'米',false]]};
 const colors=['#ff616f','#ffac51','#a3d748','#20c58b','#5c85fb','#a4b8ff'];
 const series=(type,r)=>{const offsets=[0,-5,4,1,-8,7,-3,5,-4,8,-5,0];const amp=type==='pace'?2:type==='heart'?1:0.65,mean=type==='pace'?r.pace:type==='heart'?r.hr:r.cad;return offsets.map(v=>Math.round(mean+amp*v))};
@@ -40,7 +51,7 @@ function fdChart(title,asset,summary,array){return `<section class="fd-section f
 const fdMembers='<span class="fd-member-tag">会员</span>';
 window.detailFullFirst=()=>`
 <div class="detail-name fd-name"><span class="fd-avatar">${DSVG.avatar}</span><p><b>${name}</b><small>${fdR().label} · 户外跑步</small></p></div>
-<section class="fd-hero"><div><h2>${DSVG.run} <span class="ui-label traced-outdoor-run">户外跑步</span></h2><div class="fd-distance"><strong>${fdFmt(fdR())}</strong><span>公里</span></div></div><div class="fd-pb">${DSVG.medal}<b>成绩 ${X.pace(Math.min(...series('pace',fdR())))}</b></div></section>
+<section class="fd-hero"><div><h2>${DSVG.run} <span class="ui-label traced-outdoor-run">户外跑步</span></h2><div class="fd-distance"><strong>${fdFmt(fdR())}</strong><span>公里</span></div></div>${fdPersonalBest()}</section>
 <figure class="detail-map fd-map ${fdR().fromSession?'fd-fifth-map':''}">${img(fdR().fromSession?'run-map-world':'detail-first-map','轨迹地图')}<div class="tools"><button data-info="皮肤">${DSVG.skin} 皮肤</button><button data-info="视频">${DSVG.video} 视频</button></div></figure>
 <button class="route-achieve fd-achieve" data-info="路线成绩"><span>${DSVG.route} 获得了 1 个跑步路线成绩</span>${DSVG.chevron}</button>
 <div class="fd-adstrip" data-closeable><span>${DSVG.sponsor}<b>新年开跑，怎么跑都带感！</b></span><button data-fd-dismiss aria-label="关闭">${DSVG.close}</button></div>
@@ -60,7 +71,7 @@ ${fdChart('步频','first-cadence',`<span>平均 <b>${fdR().cad}</b> 步/分</sp
 window.detailFullFifth=()=>`
 <div class="fd-fifth">
 <div class="detail-name fd-name"><span class="fd-avatar">${DSVG.avatar}</span><p><b>${name}</b><small>${fdR().label} · 户外跑步</small></p></div>
-<section class="fd-hero"><div><h2>${DSVG.run} <span class="ui-label traced-outdoor-run">户外跑步</span></h2><div class="fd-distance"><strong>${fdFmt(fdR())}</strong><span>公里</span></div></div><div class="fd-pb">${DSVG.medal}<b>成绩 ${X.pace(Math.min(...series('pace',fdR())))}</b></div></section>
+<section class="fd-hero"><div><h2>${DSVG.run} <span class="ui-label traced-outdoor-run">户外跑步</span></h2><div class="fd-distance"><strong>${fdFmt(fdR())}</strong><span>公里</span></div></div>${fdPersonalBest()}</section>
 <figure class="detail-map fd-map fd-fifth-map">${img('run-map-world','虚构区域与示意跑步轨迹')}<div class="tools"><button data-info="皮肤">${DSVG.skin} 皮肤</button><button data-info="视频">${DSVG.video} 视频</button></div><div class="fd-map-legend" aria-label="配速颜色图例，示意"><span>慢</span><i></i><span>快</span></div></figure>
 <button class="route-achieve fd-achieve" data-info="路线成绩"><span>${DSVG.route} 获得了 1 个跑步路线成绩</span>${DSVG.chevron}</button>
 <div class="fd-adstrip" data-closeable><span>${DSVG.sponsor}<b>新年开跑，怎么跑都带感！</b></span><button data-fd-dismiss aria-label="关闭">${DSVG.close}</button></div>

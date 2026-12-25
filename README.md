@@ -55,3 +55,5 @@ V6.5：课程页独立矢量导航、快捷入口和标签；恢复横向滑动�
 - v7.14: suppress double-tap zoom and text selection, disable unimplemented controls, and extend page backgrounds to the top edge.
 
 - v7.15: suppress pinch zoom while keeping single-finger scrolling and drawer gestures.
+
+- v7.16: render the personal-best badge as high-contrast text with vector laurels.
