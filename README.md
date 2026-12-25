@@ -61,3 +61,5 @@ V6.5：课程页独立矢量导航、快捷入口和标签；恢复横向滑动�
 - v7.17: restore the original gold palette and laurel outlines on both running detail pages.
 
 - v7.18: adjust screen proportions for the phone layouts, including schedule cards, workout history, course rows, the shop coupon bar and the personal-best badge.
+
+- v7.19: use the Keep App Store artwork for the launcher and browser icon. The installed prototype retains its Xixi design reference name.
