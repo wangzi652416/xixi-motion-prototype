@@ -1,6 +1,5 @@
 (function(){
   const R=window.runTraceIcons||{},D=window.detailTracedIcons||{};
-  const word=(key,label)=>R[key]?'<span class="rd-wordmark"><span class="rd-sr">'+label+'</span>'+R[key]+'</span>':label;
   const icon=(name)=>{
     if(R[name])return R[name];const shared={privacy:'lock',edit:'edit',share:'share',photo:'skin',video:'video',plane:'plane'}[name];if(shared&&D[shared])return D[shared];
     const paths={
@@ -24,7 +23,7 @@
       <div class="rd-map"><img src="./ui-assets/${countdown?'run-map-ready':'run-map-world'}.svg?v=7.3.1" alt="非地理定位的示意运动路线" draggable="false">
         <button class="rd-head-chip" type="button" data-rd-action="back">${icon('run')} <span class="ui-label traced-outdoor-run">户外跑步</span></button>
         <span class="rd-gps">GPS <i></i><i></i><i></i><span class="rd-gps-heart">${icon('heart')}</span></span>
-        <button class="rd-live-chip" type="button" data-rd-action="toggle"><span class="rd-badge">保</span>${word('live','运动实况')}</button>
+        <button class="rd-live-chip" type="button" data-rd-action="toggle"><span class="rd-badge">保</span><span>运动实况</span></button>
         <div class="rd-countdown-number" role="status" aria-live="polite" aria-label="开始倒计时"></div>
         <button class="rd-locate" type="button" aria-label="定位" data-rd-action="定位">${icon('locate')}</button>
       </div>
@@ -32,7 +31,7 @@
         <button class="rd-handle" type="button" aria-label="展开或收起运动数据" aria-expanded="${expanded}"><i></i></button>
         <button class="rd-mini" type="button" aria-label="展开运动数据" tabindex="${expanded?-1:0}" ${expanded?'inert':''}><span><strong data-rd-value="km">2.51</strong><small><span class="ui-label traced-total-distance">总距离</span></small></span><span><strong data-rd-value="time">18:00</strong><small><span class="ui-label traced-total-time">总时长</span></small></span><span><strong data-rd-value="pace">07′10″</strong><small><span class="ui-label traced-live-pace">实时配速</span></small></span></button>
         <div class="rd-content" ${expanded?'':'inert'}>
-          <button class="rd-music" data-rd-action="默认音乐" type="button"><span>${icon('music')}</span><div>${word('music-title','默认音乐')} <svg class="rd-chevron" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg><small>让音乐陪伴你的每一次运动</small></div></button>
+          <button class="rd-music" data-rd-action="默认音乐" type="button"><span>${icon('music')}</span><div>默认音乐 <svg class="rd-chevron" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg><small>让音乐陪伴你的每一次运动</small></div></button>
           <div class="rd-distance"><strong data-rd-value="km">2.51</strong><small><span class="ui-label traced-total-distance">总距离</span></small></div>
           <div class="rd-metrics"><div><strong data-rd-value="time">18:00</strong><small><span class="ui-label traced-total-time">总时长</span></small></div><div><strong data-rd-value="pace">07′10″</strong><small><span class="ui-label traced-live-pace">实时配速</span></small></div><div><strong data-rd-value="kcal">141</strong><small><span class="ui-label traced-total-burn">总消耗</span></small></div><div><strong><span data-rd-value="hr">144</span> <span class="rd-heart">${icon('heart')}</span></strong><small><span class="ui-label traced-live-heart">实时心率</span></small></div></div>
           <div class="rd-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
