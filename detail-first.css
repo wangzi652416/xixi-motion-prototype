@@ -44,7 +44,7 @@
 .fd-map-legend{position:absolute;bottom:10px;left:18px;display:flex;align-items:center;gap:5px;font-size:10px;font-weight:550;line-height:1}
 .fd-map-legend i{display:block;width:43px;height:4px;border-radius:5px;background:linear-gradient(90deg,#ff6067,#ffaa62,#a1df78,#1fc995,#22daee)}
 .fd-map-legend span:first-child{color:#ff6167}.fd-map-legend span:last-child{color:#20c7df}
-.fd-fifth-trend p{color:#999;font-size:clamp(13px,3.3cqw,16px);margin-bottom:16px}
+.fd-fifth-trend p{color:#999;font-size:clamp(13px,3.3cqw,16px);margin-bottom:10px}
 .fd-fifth-trend-grid{display:grid;grid-template-columns:37% 35% 28%;gap:0}
 .fd-fifth-trend-grid>div{display:flex;align-items:flex-start;flex-direction:column;gap:5px}
 .fd-fifth-trend-grid>div>span{padding:4px 9px;border-radius:20px;font-size:clamp(12px,2.9cqw,14px);line-height:1.2}
@@ -55,7 +55,7 @@
 
 .fd-pb{
   flex:none;
-  width:clamp(106px,28vw,134px);
+  width:clamp(94px,24.5vw,117px);
   text-align:center;
   color:#d6b06d;
 }
@@ -65,14 +65,14 @@
 .fd-pb-copy strong{
   position:absolute;
   inset:6% 0 auto;
-  font-size:clamp(24px,6.3vw,30px);
+  font-size:clamp(21px,5.6vw,27px);
   font-weight:900;
   color:#dfbc77;
 }
 .fd-pb-copy > span{
   position:absolute;
-  inset:53% 0 auto;
-  font-size:clamp(10px,2.65vw,12px);
+  inset:52% 0 auto;
+  font-size:clamp(9px,2.35vw,11px);
   font-weight:750;
 }
 .fd-pb > b{
