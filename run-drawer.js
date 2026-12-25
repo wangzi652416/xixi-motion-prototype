@@ -48,7 +48,7 @@
       </section>
     </section>`;
   };
-  window.initRunDrawer=function(container,{countdown=false,onBack=()=>{},onInfo=()=>{},onChange=()=>{},onComplete=()=>{}}={}){
+  window.initRunDrawer=function(container,{countdown=false,onBack=()=>{},onChange=()=>{},onComplete=()=>{}}={}){
     const root=container.matches('.run-drawer-root')?container:container.querySelector('.run-drawer-root');
     if(!root)return;
     if(root.__rdInitialized)return root.__rdInitialized;
@@ -70,7 +70,7 @@
     sheet.addEventListener('pointerdown',e=>{if(ending||counting||e.button!==0||e.target.closest('[data-rd-action]'))return;drag={id:e.pointerId,startY:e.clientY,startH:visible,start:performance.now(),moved:false};try{e.target.setPointerCapture(e.pointerId)}catch(_){}});
     sheet.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const offset=drag.startY-e.clientY;if(!drag.moved&&Math.abs(offset)>6){drag.moved=true;root.classList.add('rd-dragging');try{sheet.setPointerCapture(e.pointerId)}catch(_){}}if(drag.moved){e.preventDefault();paint(drag.startH+offset);}});
     sheet.addEventListener('pointerup',stop);sheet.addEventListener('pointercancel',stop);
-    root.addEventListener('click',e=>{if(counting){const b=e.target.closest('button');if(b?.dataset.rdAction==='back')onBack();return}if(Date.now()<swallowUntil){e.preventDefault();e.stopPropagation();return;}const b=e.target.closest('button');if(!b)return;if(b===handle||b===mini||b.dataset.rdAction==='toggle')snap(!expanded);else if(b.dataset.rdAction==='back')onBack();else if(b.dataset.rdAction==='pause'){pauseState(true);}else if(b.dataset.rdAction==='resume'){pauseState(false);}else if(b.dataset.rdAction==='stop'){if(!ending)tip.textContent='长按结束运动';}else if(b.dataset.rdAction==='complete'){observer.disconnect();onComplete();}else if(b.dataset.rdAction)onInfo(b.dataset.rdAction);});
+    root.addEventListener('click',e=>{if(counting){const b=e.target.closest('button');if(b?.dataset.rdAction==='back')onBack();return}if(Date.now()<swallowUntil){e.preventDefault();e.stopPropagation();return;}const b=e.target.closest('button');if(!b)return;if(b===handle||b===mini||b.dataset.rdAction==='toggle')snap(!expanded);else if(b.dataset.rdAction==='back')onBack();else if(b.dataset.rdAction==='pause'){pauseState(true);}else if(b.dataset.rdAction==='resume'){pauseState(false);}else if(b.dataset.rdAction==='stop'){if(!ending)tip.textContent='长按结束运动';}else if(b.dataset.rdAction==='complete'){observer.disconnect();onComplete();}});
     handle.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();snap(e.key==='ArrowUp');}});
     const observer=new ResizeObserver(()=>{if(!drag)snap(expanded,false);});observer.observe(root);
     const api={setExpanded:value=>snap(value,false),getExpanded:()=>expanded,destroy:()=>{observer.disconnect();cancelHold();clearTimeout(endTimer);clearTimeout(countdownTimer);clearInterval(ticker)}};

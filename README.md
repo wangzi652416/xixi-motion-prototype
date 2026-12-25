@@ -51,3 +51,5 @@ V6.5：课程页独立矢量导航、快捷入口和标签；恢复横向滑动�
 - v7.12: render the live workout and default music labels with the interface font.
 
 - v7.13: align bottom navigation text near the lower edge of its touch targets and size the shell to the dynamic viewport.
+
+- v7.14: suppress double-tap zoom and text selection, disable unimplemented controls, and extend page backgrounds to the top edge.

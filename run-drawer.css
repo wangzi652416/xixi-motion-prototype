@@ -58,7 +58,7 @@
 /* Icon and type audit against the photographed running interface. */
 .run-drawer-root{container-type:inline-size}
 .rd-map-road{height:30px;top:62px}
-.rd-head-chip{top:53px;left:16px;font-weight:500;font-size:16px;gap:6px}
+.rd-head-chip{top:calc(env(safe-area-inset-top) + 53px);left:16px;font-weight:500;font-size:16px;gap:6px}
 .rd-head-chip svg{width:20px;height:20px}
 .rd-gps{top:58px;right:14px;background:#ffedb783;color:#a28f66;padding:4px 12px 4px 11px;gap:3px;font-size:11px}
 .rd-open .rd-gps{background:#e8e6da70;color:#928f88}
@@ -116,7 +116,7 @@
 .rd-ending .rd-map .rd-head-chip,.rd-ending .rd-map .rd-live-chip,.rd-ending .rd-gps,.rd-ending .rd-map-road,.rd-ending .rd-map .rd-locate{opacity:0;pointer-events:none}
 .rd-result{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff;color:#161616;z-index:5;transform:translateY(101%);visibility:hidden;transition:transform .38s cubic-bezier(.22,.75,.2,1),visibility .38s}
 .rd-ended .rd-result{transform:translateY(0);visibility:visible}
-.rd-result-header{height:45px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 15px;background:white}
+.rd-result-header{height:calc(45px + env(safe-area-inset-top));flex:none;display:flex;align-items:center;justify-content:space-between;padding:env(safe-area-inset-top) 15px 0;background:white}
 .rd-result-header>button{font-size:14px;font-weight:650}
 .rd-result-header>div{display:flex;gap:15px;align-items:center}
 .rd-result-header>div button{font-size:11px;font-weight:550;display:flex;align-items:center;gap:3px}
@@ -178,7 +178,7 @@
 .rd-map-road::before{content:'';position:absolute;left:0;right:0;top:-36px;height:20px;border-top:1px solid #fce4a2;border-bottom:1px solid #fce4a2;background:#ffedb3}
 .rd-map-road span{position:absolute;left:40%;top:6px;font-size:10px;color:#c6b88e;white-space:nowrap}
 .rd-dragging .rd-map-road{transition:none}
-.rd-open .rd-gps{top:59px}
+.rd-open .rd-gps{top:calc(env(safe-area-inset-top) + 59px)}
 .rd-ending .rd-map-surround{opacity:1;transform:scale(1)}
 .rd-ending .rd-map>img{top:11.8%;height:70.3%;transform:translateX(-50%) translateY(11%) scale(.25);transform-origin:50% 45%;transition:transform .66s cubic-bezier(.22,.69,.24,1)}
 .rd-ending .rd-map-road{opacity:0}
